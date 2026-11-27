@@ -122,7 +122,7 @@
 }</script>
 
 <link rel="preload" as="image" href="public/img/hero-poster.webp" fetchpriority="high">
-<link rel="stylesheet" href="css/style.css?v=gallery-edge-1">
+<link rel="stylesheet" href="css/style.css?v=portfolio-series-1">
 </head>
 <body>
 
@@ -333,7 +333,7 @@
         <button class="drow__bar" aria-expanded="false" aria-controls="panel-photo">
           <span class="drow__no">01</span>
           <span class="drow__name">Фото</span>
-          <span class="drow__count">21 работ</span>
+          <span class="drow__count">23 работы</span>
           <span class="drow__icon" aria-hidden="true"></span>
         </button>
         <div class="drow__panel" id="panel-photo" role="region">
@@ -341,6 +341,28 @@
             <p class="drow__desc">Кампейны, портреты, fashion, лукбуки. Съёмка без съёмочной группы, локации и кастинга.</p>
             <div class="dstrip">
               <div class="dgrid">
+                <article class="work">
+                  <button class="work__btn" type="button" data-brand="Фарфалле" data-type="Фотосерия · 4 кадра">
+                    <img class="work__img" src="public/img/cases/ph-farfalle-1.webp" alt="Пара золотых серёг в форме фарфалле на тарелке"
+                         width="1440" height="1800" loading="lazy" decoding="async">
+                    <span class="work__cap"><b>Фарфалле</b><small>Фотосерия · 4 кадра</small></span>
+                  </button>
+                  <template data-photo-series>
+                    <img src="public/img/cases/ph-farfalle-2.webp" alt="Рука держит золотую серьгу над подставкой">
+                    <img src="public/img/cases/ph-farfalle-3.webp" alt="Золотая серьга в форме фарфалле крупным планом">
+                    <img src="public/img/cases/ph-farfalle-4.webp" alt="Модель в белом с золотой серьгой на красном фоне">
+                  </template>
+                </article>
+                <article class="work">
+                  <button class="work__btn" type="button" data-brand="Веснушки" data-type="Фотосерия · 2 кадра">
+                    <img class="work__img" src="public/img/cases/ph-freckles-2.webp" alt="Крупный портрет рыжеволосой девушки с веснушками"
+                         width="1004" height="1800" loading="lazy" decoding="async">
+                    <span class="work__cap"><b>Веснушки</b><small>Фотосерия · 2 кадра</small></span>
+                  </button>
+                  <template data-photo-series>
+                    <img src="public/img/cases/ph-freckles-1.webp" alt="Девушка с длинными рыжими волосами и оленёнок на синем фоне">
+                  </template>
+                </article>
                 <article class="work">
                   <button class="work__btn" type="button"
                           data-brand="KNOT" data-type="Кампейн, вид сверху">
@@ -520,7 +542,7 @@
         <button class="drow__bar" aria-expanded="false" aria-controls="panel-video">
           <span class="drow__no">02</span>
           <span class="drow__name">Видео</span>
-          <span class="drow__count">9 работ</span>
+          <span class="drow__count">12 работ</span>
           <span class="drow__icon" aria-hidden="true"></span>
         </button>
         <div class="drow__panel" id="panel-video" role="region">
@@ -528,6 +550,33 @@
             <p class="drow__desc">Ролики, клипы, движение, зацикленные сцены. От раскадровки до монтажа со звуком.</p>
             <div class="dstrip">
               <div class="dgrid">
+                <article class="work">
+                  <button class="work__btn" type="button"
+                          data-src="public/video/cases/18-dr-martens.mp4"
+                          data-brand="Dr. Martens" data-type="Рекламный ролик">
+                    <img class="work__img" src="public/img/cases/18-dr-martens.webp" alt="Dr. Martens — рекламный ролик"
+                         width="540" height="960" loading="lazy" decoding="async">
+                    <span class="work__play" aria-hidden="true"></span><span class="work__cap"><b>Dr. Martens</b><small>Рекламный ролик</small></span>
+                  </button>
+                </article>
+                <article class="work">
+                  <button class="work__btn" type="button"
+                          data-src="public/video/cases/19-alien-cat.mp4"
+                          data-brand="Инопланетный кот" data-type="Короткометражный фильм">
+                    <img class="work__img" src="public/img/cases/19-alien-cat.webp" alt="Инопланетный кот — короткометражный фильм"
+                         width="720" height="406" loading="lazy" decoding="async">
+                    <span class="work__play" aria-hidden="true"></span><span class="work__cap"><b>Инопланетный кот</b><small>Короткометражный фильм</small></span>
+                  </button>
+                </article>
+                <article class="work">
+                  <button class="work__btn" type="button"
+                          data-src="public/video/cases/20-neon-diner.mp4"
+                          data-brand="Неон за окном" data-type="Короткометражный фильм">
+                    <img class="work__img" src="public/img/cases/20-neon-diner.webp" alt="Неон за окном — короткометражный фильм"
+                         width="720" height="540" loading="lazy" decoding="async">
+                    <span class="work__play" aria-hidden="true"></span><span class="work__cap"><b>Неон за окном</b><small>Короткометражный фильм</small></span>
+                  </button>
+                </article>
                 <article class="work">
                   <button class="work__btn" type="button"
                           data-src="public/video/cases/17-earrings.mp4"
@@ -993,10 +1042,15 @@
     <div class="lb__info">
       <h3 class="lb__brand" id="lbBrand"></h3>
       <p class="lb__tags" id="lbTags"></p>
+      <div class="lb__series" id="lbSeries" hidden>
+        <button type="button" id="lbPrev" aria-label="Предыдущий кадр">‹</button>
+        <span id="lbPosition" aria-live="polite"></span>
+        <button type="button" id="lbNext" aria-label="Следующий кадр">›</button>
+      </div>
     </div>
   </div>
 </div>
-<script src="js/main.js?v=gallery-edge-1"></script>
+<script src="js/main.js?v=portfolio-series-1"></script>
 <script src="js/analytics.js?v=analytics-113600213-2" defer></script>
 <noscript><div><img src="https://mc.yandex.ru/watch/113600213" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 </body>

@@ -630,34 +630,55 @@
     const still   = document.getElementById('lbImage');
     const elBrand = document.getElementById('lbBrand');
     const elTags  = document.getElementById('lbTags');
+    const seriesNav = document.getElementById('lbSeries');
+    const position = document.getElementById('lbPosition');
+    let frames = [];
+    let frameIndex = 0;
     let lastFocus = null;
+
+    function showFrame(index) {
+      frameIndex = (index + frames.length) % frames.length;
+      const frame = frames[frameIndex];
+      still.src = frame.currentSrc || frame.getAttribute('src');
+      still.alt = frame.alt;
+      position.textContent = frames.length > 1 ? `${frameIndex + 1} / ${frames.length}` : '';
+    }
 
     function open(btn) {
       const d = btn.dataset;
       elBrand.textContent = d.brand || '';
       elTags.textContent  = d.type || '';
+      const cover = btn.querySelector('.work__img');
+      frames = [];
+      if (!d.src && cover) {
+        frames.push(cover);
+        const series = btn.closest('.work').querySelector('template[data-photo-series]');
+        if (series) frames.push(...series.content.querySelectorAll('img'));
+      }
+      seriesNav.hidden = frames.length < 2;
 
       if (d.src) {                       // видеокейс
         still.hidden = true;
         video.hidden = false;
+        if (cover) video.poster = cover.currentSrc || cover.src;
         video.src = d.src;
         video.play().catch(() => {});
       } else {                           // фотокейс: показываем сам кадр
         video.hidden = true;
         still.hidden = false;
-        const img = btn.querySelector('.work__img');
-        still.src = img ? img.currentSrc || img.src : '';
-        still.alt = img ? img.alt : '';
+        if (frames.length) showFrame(0);
       }
 
       lb.hidden = false;
       document.body.style.overflow = 'hidden';
       lastFocus = btn;
+      document.getElementById('lbClose').focus();
     }
 
     function close() {
       video.pause();
       video.removeAttribute('src');
+      video.removeAttribute('poster');
       video.load();                      // освобождаем буфер тяжёлого файла
       still.removeAttribute('src');
       lb.hidden = true;
@@ -670,7 +691,17 @@
       if (btn) { open(btn); return; }
       if (e.target.closest('[data-close]') || e.target.closest('#lbClose')) close();
     });
-    addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+    document.getElementById('lbPrev').addEventListener('click', () => showFrame(frameIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => showFrame(frameIndex + 1));
+    addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (seriesNav.hidden) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        showFrame(frameIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
   })();
 
   /* ── 13. Размытие только у видимых карточек ──────────────────────
