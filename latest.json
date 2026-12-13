@@ -1,8 +1,8 @@
 {
   "kind": "sia.portfolio-deployment-receipt",
   "status": "success",
-  "sha": "a890ce17776dc1b56a70655fe5c3436b458a3129",
-  "run_id": "48987371423",
-  "run_url": "https://github.com/SantAlice/sia.portfolio/actions/runs/48987371423",
-  "recorded_at": "2026-12-12T14:49:58.292804+00:00"
+  "sha": "74b733df438f87cdebbf58c38d2da5e636de9f71",
+  "run_id": "49150927100",
+  "run_url": "https://github.com/SantAlice/sia.portfolio/actions/runs/49150927100",
+  "recorded_at": "2026-12-13T19:07:35.835962+00:00"
 }
